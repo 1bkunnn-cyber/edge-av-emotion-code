@@ -1,0 +1,5 @@
+# Install requirements.txt first. This optional list does not provide the SDK.
+onnx>=1.14,<2
+# Install ListenAI Linger 3.1.0, Thinker tpacker/tvalidator and their native runtime
+# from the official vendor distribution. Do not substitute an unrelated PyPI
+# package with the same name. Historical QAT used PyTorch 2.0.0+cpu on Linux.
