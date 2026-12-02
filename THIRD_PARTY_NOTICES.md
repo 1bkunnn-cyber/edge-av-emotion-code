@@ -7,6 +7,15 @@ license is preserved verbatim in `upstream/LICENSE`. The file itself records
 its derivation from https://github.com/zengqunzhao/EfficientFace . Original
 attribution is retained. No pretrained weights are redistributed.
 
+The original EfficientFace MIT license (Copyright 2021 Zengqun (Zeke) Zhao)
+is also preserved in `upstream/LICENSE.EfficientFace`, retrieved from
+https://raw.githubusercontent.com/zengqunzhao/EfficientFace/master/LICENSE .
+The portable audio frontend and deterministic filter/window/DCT tables come from
+this project's archived deployment source. These tables are mathematical
+constants, not trained parameters or sensor data. `edge/audio_tables.py`
+regenerates them with Librosa, NumPy and SciPy; their licenses apply to those
+dependencies.
+
 OGM-GE and PMR are implementations adapted to this project's small encoders,
 not reproductions of the authors' full networks or published results:
 

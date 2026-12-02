@@ -1,0 +1,4 @@
+# Install after requirements.txt; Linux/GCC is required for the C frontend.
+librosa==0.10.2.post1
+opencv-python-headless==4.8.1.78
+soxr==0.3.7

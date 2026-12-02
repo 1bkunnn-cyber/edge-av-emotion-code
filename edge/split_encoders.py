@@ -13,12 +13,12 @@ import numpy as np
 import onnx
 from onnx import helper
 
-def split_graphs(original, split_tail=False):
+def split_graphs(original, split_tail=False, add_node=None):
  nodes=list(original.graph.node);prod={x:n for n in nodes for x in n.output}
  def scale(t):
   n=prod[t];a={x.name:helper.get_attribute_value(x) for x in n.attribute}
   return float(a['scale_o']) if 'scale_o' in a else float(a['scale_x']) if 'scale_x' in a else scale(n.input[0])
- stage2=next(n for n in nodes if n.op_type=='QAdd').output[0]
+ stage2=next(n for n in nodes if n.op_type=='QAdd' and (add_node is None or n.name==add_node)).output[0]
  stage4_first=next(n for n in nodes if n.op_type=='QConv2d' and 'face.stage4.0.branch1.0.weight' in n.input)
  stage3=stage4_first.input[0]
  audio_end=prod['audio_tokens'].input[0];face_end=prod['face_token'].input[0]
