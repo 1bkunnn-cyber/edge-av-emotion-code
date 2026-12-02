@@ -2,6 +2,8 @@
 
 视听情绪识别的模型、训练、融合、量化和评测源码。仓库只发布代码、测试、依赖和运行说明；不含论文、LaTeX、审稿材料、数据、预测结果、权重或固件二进制。
 
+完整运行顺序、外部输入、Stage7/8/9 命令和验证范围见 [REPRODUCING.md](REPRODUCING.md)。新增实际 ONNX 删分支、独立音频抽图、厂商逐位比较、传感器缓存制作和训练后的真实 Csim 评测入口。
+
 ## 快速运行（不需要真实数据或厂商 SDK）
 
 建议 Python 3.11，支持 Linux/Windows。使用独立虚拟环境：
@@ -32,9 +34,13 @@ python scripts/check_source.py
 | `improve/train_fusion.py` | 冻结 token 上的融合头训练 |
 | `improve/export_stats_blend.py`、`edge/*.c` | AP 融合导出与 C 实现模板；权重头文件由导出生成 |
 | `edge/quantize.py`、`edge/evaluate_simulator.py` | 厂商量化、模型打包和 C 模拟器接口 |
+| `edge/graph_optimization.py`、`edge/optimize_deployment.py` | 实际删分支、独立音频抽图、厂商 Add 穷举与 239×3 帧比较 |
+| `edge/vendor_runtime.py` | 可配置 Thinker SDK 打包与原生运行接口 |
+| `scripts/prepare_sensor_cache.py`、`edge/frontend/` | 从准备好的 WAV/人脸裁剪制作缓存；实际 C MFCC 前端 |
 | `experiments/stage7_train.py` | 归档的 4 方法 × 3 种子、每组 100 轮训练源码 |
 | `experiments/stage9_train.py` | 归档的 FP32 / 固定尺度 QAT × 3 种子源码 |
 | `scripts/train_stage7.py`、`scripts/train_stage9.py` | 上述历史实验的可配置路径入口 |
+| `scripts/evaluate_stage7.py`、`scripts/evaluate_stage9.py` | 训练后实际 Csim 评测；Stage9 额外编译验证 C 融合头 |
 | `examples/` | 独立 NumPy 原理示例、验证与绘图源文件 |
 | `tests/` | 池化、梯度、缺失模态、概率组合等回归测试 |
 

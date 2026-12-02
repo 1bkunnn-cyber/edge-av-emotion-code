@@ -40,5 +40,9 @@
   "experiments/stage9_train.py": "db82dfc3831a142962af32dc509de968e27e9d9626abe0cccb048ce9b97f51ee",
   "examples/models_edge_av.py": "b0e28252dff6e8cefab8a82d3a1eb72d0b11e9ca11bdb6d48fdc7d487db4dc7c",
   "examples/verify_equivalence_and_quant.py": "693ee42256097cd3060ae81b32dd566420bfc4080d0d5b6ce81dd53ace65581f",
-  "examples/generate_paper_figures.py": "bad9c0ec5dabf4f40f2dab4bc48ba6a1a2304ec928cd8114d1c68ebeb4c01697"
+  "examples/generate_paper_figures.py": "bad9c0ec5dabf4f40f2dab4bc48ba6a1a2304ec928cd8114d1c68ebeb4c01697",
+  "edge/audio_tables.py": "e989b18299234c9c2c5df63649735f708e18e736d4922716922fce4fa975b874",
+  "edge/frontend/edge_audio.c": "17ee8248306d0d9b92ba09212da05830a87aadd988a0f217e44fa5cee639e8b9",
+  "edge/frontend/edge_audio.h": "ec9bcefd8bd9e52ad890c448d40c68e2bac261436fc1ff890b9b969f1ca7efa8",
+  "edge/frontend/edge_audio_tables.inc": "50051dda89d18867bb119a5f4723257be123d15d0bd2cc0326798d632f093d69"
 }
